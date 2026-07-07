@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Jira Leave Calendar Updater",
+  "version": "1.1.0",
+  "description": "Submit leave to all your Confluence Team Calendars in one click.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Leave Calendar Updater"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.atlassian.net/*",
+    "https://*.jira.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://*.atlassian.net https://*.jira.com; img-src 'self' data:; object-src 'none'"
+  }
+}
